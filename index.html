@@ -508,6 +508,101 @@ details .databases{
     align-items:start;
 
 }
+/* RESPONSIVE MEJORADO PARA CELULAR */
+
+@media(max-width:768px){
+
+    header{
+        padding:20px;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .logo{
+        flex-direction:column;
+        text-align:center;
+        gap:10px;
+    }
+
+    .logo-text{
+        border-left:none;
+        padding-left:0;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .hero{
+        height:auto;
+        padding:80px 20px;
+    }
+
+    .hero-content h2{
+        font-size:38px;
+    }
+
+    .hero-content p{
+        font-size:17px;
+    }
+
+    .search-box{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .search-box input{
+        border-radius:12px 12px 0 0;
+        font-size:16px;
+    }
+
+    .search-box button{
+        width:100%;
+        border-radius:0 0 12px 12px;
+        padding:18px;
+    }
+
+    .section{
+        padding:60px 20px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .card{
+        padding:35px 25px;
+    }
+
+    .accordion{
+        grid-template-columns:1fr;
+        margin:0;
+        gap:20px;
+    }
+
+    .accordion-btn{
+        height:auto;
+        min-height:130px;
+        font-size:20px;
+        padding:25px;
+    }
+
+    details .databases{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    footer{
+        padding:45px 25px;
+    }
+}
 </style>
 
 </head>
