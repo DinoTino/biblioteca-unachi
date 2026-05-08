@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Biblioteca UNACHI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter', sans-serif;
+    background:#f5f5f5;
+    color:#1F1F1F;
+}
+
+/* HEADER */
+
+header{
+    background:#FFFFFF;
+    padding:20px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.logo img{
+    width:70px;
+}
+
+.logo-text{
+    border-left:2px solid #DDD;
+    padding-left:20px;
+}
+
+.logo-text h1{
+    font-family:'Lora', serif;
+    color:#0B5E20;
+    font-size:22px;
+}
+
+.logo-text p{
+    color:#666;
+    font-size:14px;
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#1F1F1F;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#0B5E20;
+}
+
+/* HERO */
+
+.hero{
+    height:550px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1600');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    padding:20px;
+}
+
+.hero-content{
+    max-width:900px;
+    color:white;
+}
+
+.hero-content h2{
+    font-family:'Lora', serif;
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:40px;
+    line-height:1.5;
+}
+
+/* SEARCH */
+
+.search-box{
+    display:flex;
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+.search-box input{
+    flex:1;
+    padding:22px;
+    border:none;
+    font-size:18px;
+    outline:none;
+}
+
+.search-box button{
+    width:180px;
+    border:none;
+    background:#0B5E20;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-box button:hover{
+    background:#084618;
+}
+
+/* SECTION */
+
+.section{
+    padding:80px 70px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h3{
+    font-family:'Lora', serif;
+    color:#0B5E20;
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.section-title .line{
+    width:80px;
+    height:4px;
+    background:#0B5E20;
+    margin:auto;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:40px 30px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+.cards a{
+    text-decoration:none;
+    color:inherit;
+}
+.icon{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.card h4{
+    font-size:28px;
+    margin-bottom:15px;
+    color:#0B5E20;
+}
+
+.card p{
+    line-height:1.7;
+    color:#666;
+}
+
+/* DATABASES */
+
+.databases{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:25px;
+}
+
+.db-card{
+    background:white;
+    height:140px;
+
+    border-radius:14px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+
+    transition:.3s;
+}
+
+.db-card:hover{
+    transform:translateY(-5px);
+}
+
+.db-card img{
+    width:120px;
+}
+
+/* BUTTON */
+
+.center{
+    text-align:center;
+    margin-top:50px;
+}
+
+.btn{
+    background:#0B5E20;
+    color:white;
+    padding:18px 40px;
+    border-radius:10px;
+    text-decoration:none;
+    display:inline-block;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#084618;
+}
+
+/* FOOTER */
+
+footer{
+    background:#084618;
+    color:white;
+    padding:60px 70px;
+    margin-top:50px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+footer h4{
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+footer p{
+    line-height:1.8;
+    color:#DDD;
+}
+
+footer a{
+    color:#DDD;
+    text-decoration:none;
+    display:block;
+    margin-bottom:10px;
+}
+
+.copy{
+    border-top:1px solid rgba(255,255,255,.2);
+    margin-top:40px;
+    padding-top:20px;
+    text-align:center;
+    color:#CCC;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.cards{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.databases{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.hero-content h2{
+    font-size:50px;
+}
+
+}
+
+@media(max-width:700px){
+
+header{
+    flex-direction:column;
+    gap:30px;
+    padding:20px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.cards{
+    grid-template-columns:1fr;
+}
+
+.databases{
+    grid-template-columns:1fr;
+}
+
+.footer-grid{
+    grid-template-columns:1fr;
+}
+
+.hero-content h2{
+    font-size:38px;
+}
+
+.search-box{
+    flex-direction:column;
+}
+
+.search-box button{
+    width:100%;
+    padding:20px;
+}
+
+}
+summary{
+    list-style:none;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+/* =========================
+   BASES DE DATOS ACORDEON
+   ========================= */
+
+.accordion{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    position:relative;
+
+    margin:0 50px;
+}
+
+details{
+    position:relative;
+}
+
+summary{
+    list-style:none;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+.accordion-btn{
+
+    background:white;
+
+    height:160px;
+
+    border-radius:14px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+
+    color:#0B5E20;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    font-family:'Inter', sans-serif;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    position:relative;
+}
+
+.accordion-btn:hover{
+    transform:translateY(-6px);
+}
+
+.accordion-btn::after{
+
+    content:"+";
+
+    position:absolute;
+
+    bottom:20px;
+
+    right:20px;
+
+    font-size:32px;
+}
+
+details[open] .accordion-btn::after{
+    content:"−";
+}
+
+details .databases{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    background:white;
+
+    border-radius:14px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+}
+.db-card{
+
+    background:#F5F5F5;
+
+    height:110px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+}
+
+.db-card h4{
+
+    color:#0B5E20;
+
+    font-size:18px;
+}
+.databases a{
+    text-decoration:none;
+}
+.accordion{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    align-items:start;
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+  <img src="unachi.png" class="logo-unachi">
+
+  <img src="sibiunachi.png" style="width:120px;">
+
+  <div class="logo-text">
+    <h1>SIBIUNACHI</h1>
+    <p>Sistema de Bibliotecas e Información</p>
+  </div>
+
+</div>
+
+<nav>
+<a href="">Inicio</a>
+<a href="">Catálogo</a>
+<a href="">Bases de Datos</a>
+<a href="">Contacto</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h2>Sistema de Bibliotecas UNACHI</h2>
+
+<p>
+Acceso rápido a libros, tesis, revistas y recursos digitales
+de la Universidad Autónoma de Chiriquí.
+</p>
+
+<form class="search-box" action="https://unachi.igniteonline.la/cgi-bin/koha/opac-search.pl" method="get" target="_blank">
+
+<input 
+type="text" 
+name="q"
+placeholder="Buscar libros, autores, tesis, temas...">
+
+<button type="submit">
+Buscar
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="section-title">
+
+<h3>Accesos rápidos</h3>
+
+<div class="line"></div>
+
+</div>
+
+<div class="cards">
+
+<a href="https://unachi.igniteonline.la/" target="_blank">
+
+<div class="card">
+
+<div class="icon">📚</div>
+
+<h4>Catálogo</h4>
+
+<p>
+Busca libros, tesis, obras de referencia y material bibliográfico disponible.
+</p>
+
+</div>
+
+</a>
+
+<a href="http://jadimike.unachi.ac.pa/" target="_blank">
+
+<div class="card">
+
+<div class="icon">🎓</div>
+
+<h4>Tesis</h4>
+
+<p>
+Consulta tesis de grado y posgrado de la universidad.
+</p>
+
+</div>
+
+</a>
+
+<a href="https://revistas.unachi.ac.pa/" target="_blank">
+
+<div class="card">
+
+<div class="icon">📰</div>
+
+<h4>Revistas</h4>
+
+<p>
+Accede a revistas científicas nacionales e internacionales.
+</p>
+
+</div>
+
+</a>
+
+</div>
+
+</section>
+
+<section id="bases-datos"></section>
+
+  <div class="section-title">
+    <h3>Bases de Datos</h3>
+    <div class="line"></div>
+  </div>
+
+  <div class="accordion">
+
+    <details>
+      <summary class="accordion-btn">
+📚 Libros Digitales
+</summary>
+      <div class="databases">
+        <a href="https://elibro.net/es/lc/unachi/inicio" target="_blank">
+
+<div class="db-card">
+<h4>eLibro</h4>
+</div>
+
+</a>
+        <a href="https://www.odilo.es/" target="_blank">
+
+<div class="db-card">
+<h4>ODILO</h4>
+</div>
+
+</a>
+        <a href="https://www.loc.gov/collections/world-digital-library/about-this-collection/" target="_blank">
+
+<div class="db-card">
+<h4>Biblioteca Digital Mundial</h4>
+</div>
+
+</a>
+        <a href="https://www.cervantesvirtual.com/" target="_blank">
+
+<div class="db-card">
+<h4>Biblioteca Virtual Miguel de Cervantes</h4>
+</div>
+
+</a>
+      </div>
+    </details>
+
+    <details>
+      <summary class="accordion-btn">
+📰 Artículos y Revistas Académicas
+</summary>
+      <div class="databases">
+        <a href="https://search.ebscohost.com/webauth/Community.aspx?code=iBNlor5Bp37x&ref=SetToEmpty&ugt=62E771363C0635573756355632753E1225E360D36913609363E322E335133603&authtype=ip&stsug=AhODWqdKfV1VUtxtv1eeSpJsLOpVhmUOAA70ee5LLDSffJPHmGmRHQTOEN6T8C2CiykC1VRYGXU0vcD1Y7hOylJSSeS5YAz3_hkrrD-V7TwvbiE0ZH4GKKLgHksUJSPrPjHCWV7Ryr-HGJQgx-De7u_2um1d1V58J6HGP4FdMWC-9NY&IsAdminMobile=N&encid=320771C67CC675C777C675C672C57CC735133003396330533323&selectServicesToken=AxPJXlMvhR4QfO9drJ7Q4RuOXNIifBMLyONCA5kkEcQBkxkk15GO32xyTKV97109Y1CXDz4BG8Glssedd6q5o7yoj10CBFKSM9LHozrM-CpKhpq5dEzRXrS1xaXHZ7F55cqHqeZxdVp5z88YtZkZcWmWqG9khPf__igIZLFEgid_S08EMg95ykVkV2F6vpPEdLz_TyUK9o0V0LjjGdPCZXYdFvkgegrZkVrc9c0LKEue3TAx-KYjI_IDtGcXAwf90ETsohB6mdHcM4FvMWzCYjsl1aY" target="_blank">
+
+<div class="db-card">
+<h4>EBSCO</h4>
+</div>
+
+</a>
+        <a href="https://www.proquest.com/index" target="_blank">
+
+<div class="db-card">
+<h4>ProQuest</h4>
+</div>
+
+</a>
+        <a href="https://www.emerald.com/" target="_blank">
+
+<div class="db-card">
+<h4>Emerald</h4>
+</div>
+
+</a>
+        <a href="https://www.tandfonline.com/" target="_blank">
+
+<div class="db-card">
+<h4>Taylor & Francis</h4>
+</div>
+
+</a>
+        <a href="https://pubs.acs.org/" target="_blank">
+
+<div class="db-card">
+<h4>ACS Publication</h4>
+</div>
+
+</a>
+      </div>
+    </details>
+
+    <details>
+      <summary class="accordion-btn">
+🔬 Revistas Científicas y Acceso Abierto
+</summary>
+      <div class="databases">
+        <a href="https://www.scielo.org/es/" target="_blank">
+
+<div class="db-card">
+<h4>Scielo</h4>
+</div>
+
+</a>
+        <a href="https://www.redalyc.org/" target="_blank">
+
+<div class="db-card">
+<h4>Redalyc</h4>
+</div>
+
+</a>
+        <a href="https://www.latindex.org/latindex/" target="_blank">
+
+<div class="db-card">
+<h4>Latindex</h4>
+</div>
+
+</a>
+        <a href="https://doaj.org/" target="_blank">
+
+<div class="db-card">
+<h4>DOAJ</h4>
+</div>
+
+</a>
+      </div>
+    </details>
+
+    <details>
+      <summary class="accordion-btn">
+🗂️ Repositorios
+</summary>
+      <div class="databases">
+        <a href="http://jadimike.unachi.ac.pa/" target="_blank">
+
+<div class="db-card">
+<h4>Repositorio JÁ DIMIKÉ</h4>
+</div>
+
+</a>
+        <a href="https://catalogosiidca.csuca.org/" target="_blank">
+
+<div class="db-card">
+<h4>SIIDCA / CSUCA</h4>
+</div>
+
+</a>
+      </div>
+    </details>
+
+  </div>
+
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h4>UNACHI</h4>
+
+<p>
+Universidad Autónoma de Chiriquí
+</p>
+
+</div>
+
+<div>
+
+<h4>Sistema de Bibliotecas</h4>
+
+<p>
+Ciudad Universitaria, David, Chiriquí, Panamá
+</p>
+
+<p>
+biblioteca@unachi.ac.pa
+</p>
+
+<p>
+(507) 730-5300
+</p>
+
+</div>
+
+<div>
+
+<h4>Enlaces rápidos</h4>
+
+<a href="">Catálogo</a>
+<a href="">Bases de Datos</a>
+<a href="">Repositorio</a>
+<a href="">Normas APA</a>
+
+</div>
+
+<div>
+
+<h4>Síguenos</h4>
+
+<p>
+Facebook<br>
+Instagram<br>
+YouTube
+</p>
+
+</div>
+
+</div>
+
+<div class="copy">
+
+© 2025 Universidad Autónoma de Chiriquí - UNACHI
+
+</div>
+
+</footer>
+
+</body>
+</html>
