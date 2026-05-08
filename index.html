@@ -78,7 +78,8 @@ nav a:hover{
 /* HERO */
 
 .hero{
-    height:550px;
+    min-height:550px;
+padding-bottom:120px;
 
     background:
     linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
@@ -603,6 +604,54 @@ details .databases{
         padding:45px 25px;
     }
 }
+.resultados-contenedor{
+
+    background:white;
+    color:#1F1F1F;
+    margin-top:30px;
+    margin-bottom:80px;
+
+    position:relative;
+    z-index:2;
+
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+    text-align:left;
+}
+
+.resultados-contenedor h3{
+    color:#0B5E20;
+    margin-bottom:10px;
+}
+
+.resultados-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.resultados-grid a{
+    background:#F5F5F5;
+    color:#0B5E20;
+    padding:18px;
+    border-radius:10px;
+    text-decoration:none;
+    text-align:center;
+    font-weight:600;
+}
+
+.resultados-grid a:hover{
+    background:#0B5E20;
+    color:white;
+}
+
+@media(max-width:768px){
+    .resultados-grid{
+        grid-template-columns:1fr;
+    }
+}
 </style>
 
 </head>
@@ -644,18 +693,20 @@ Acceso rápido a libros, tesis, revistas y recursos digitales
 de la Universidad Autónoma de Chiriquí.
 </p>
 
-<form class="search-box" action="https://unachi.igniteonline.la/cgi-bin/koha/opac-search.pl" method="get" target="_blank">
+<form class="search-box" onsubmit="buscarRecursos(event)">
 
 <input 
 type="text" 
-name="q"
-placeholder="Buscar libros, autores, tesis, temas...">
+id="busqueda"
+placeholder="Buscar libros, tesis, revistas, autores, temas...">
 
 <button type="submit">
 Buscar
 </button>
 
 </form>
+
+<div id="resultadosBusqueda"></div>
 
 </div>
 
@@ -939,6 +990,47 @@ YouTube
 </div>
 
 </footer>
+<script>
+function buscarRecursos(event){
+    event.preventDefault();
+
+    let texto = document.getElementById("busqueda").value.trim();
+    let resultados = document.getElementById("resultadosBusqueda");
+
+    if(texto === ""){
+        resultados.innerHTML = "";
+        return;
+    }
+
+    let consulta = encodeURIComponent(texto);
+
+    resultados.innerHTML = `
+        <div class="resultados-contenedor">
+            <h3>Buscar: "${texto}"</h3>
+            <p>Selecciona dónde deseas buscar o ingresar:</p>
+
+            <div class="resultados-grid">
+                <a href="https://unachi.igniteonline.la/cgi-bin/koha/opac-search.pl?q=${consulta}" target="_blank">📚 Buscar en Catálogo Koha</a>
+                <a href="http://jadimike.unachi.ac.pa/cgi/search/simple?q=${consulta}" target="_blank">🎓 Buscar en Repositorio JÁ DIMIKÉ</a>
+                <a href="https://revistas.unachi.ac.pa/index.php/index/search/search?query=${consulta}" target="_blank">📰 Buscar en Revistas UNACHI</a>
+                <a href="https://elibro.net/es/lc/unachi/inicio" target="_blank">📖 Ingresar a eLibro</a>
+                <a href="https://www.latindex.org/latindex/" target="_blank">📑 Ingresar a Latindex</a>
+                <a href="https://www.doaj.org/" target="_blank">🌐 Ingresar a DOAJ</a>
+                <a href="https://www.redalyc.org/" target="_blank">📄 Ingresar a Redalyc</a>
+                <a href="https://search.ebscohost.com/webauth/Community.aspx?code=BnKmMPiA7Ywa&ref=SetToEmpty&ugt=62E771363C0635573756355632753E1223E369D36113619363E322E335133603&authtype=ip&stsug=AhMHb7ugMQntgz2twJs9nqW1hfvj5mUOX3PSTbuT1FLSxIetWOaulPjSjF8OuAmNTzSRFby_TnBsOUSyD9zKf3eHPW39y6dAdU6J6Egwkgukf2b34EDG6CK2sdtJHFDHbPZ3texvJnJeeYR3cJx3M9aqPOcrQNDkYDkH5chFMo_HRFY&IsAdminMobile=N&encid=320771C67CC675C777C675C672C57CC733133903316331533323&selectServicesToken=AxO8Z7pQa_r8kW_GAnRTvkyqaKguZxMLyONCA5kkEcQBkxkgGE1yKSjFFJjlhhQqF4ltEmt5eSeSvkGtKJJqAB483vZFPWPIMZCHT7qDPMXVrY_lHqTRs4rHEyq5o4O1sNYsf73CWLdaGDmPZOx5a4QPTf1J-UcTKZPpEXUymRX0r6NV6kwEIVghEmR44H5M3uZuujic-mweWMqnYsFoHD6iMxXqvFSCvFK6yVjQ5rlr5_lVeCEJjfvysq2W2LQdNSLsZFd3veD5t07u52nWZxc" target="_blank">📚 Ingresar a EBSCO</a>
+                <a href="http://search.proquest.com/" target="_blank">🔎 Ingresar a ProQuest</a>
+                <a href="https://www.emerald.com/insight" target="_blank">🟢 Ingresar a Emerald</a>
+            </div>
+        </div>
+    `;
+}
+
+document.getElementById("busqueda").addEventListener("input", function(){
+    if(this.value.trim() === ""){
+        document.getElementById("resultadosBusqueda").innerHTML = "";
+    }
+});
+</script>
 
 </body>
 </html>
