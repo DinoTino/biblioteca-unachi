@@ -397,12 +397,29 @@ footer h4{
     margin-bottom:12px;
 }
 
-footer p,
+.footer-brand{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.footer-brand img{
+    width:80px;
+    height:auto;
+}
+
+footer p{
+    color:#E8E8E8;
+    font-size:14px;
+    line-height:1.8;
+}
+
 footer a{
     color:#E8E8E8;
     font-size:14px;
     text-decoration:none;
-    line-height:1.8;
+    display:block;
+    margin-bottom:8px;
 }
 
 .copy{
@@ -730,24 +747,28 @@ footer a{
 </section>
 
 <footer>
-
     <div class="footer-grid">
 
-        <div>
-            <h4>Universidad Autónoma de Chiriquí</h4>
-            <p>Hombre y cultura para el porvenir</p>
+        <div class="footer-brand">
+            <img src="logoblanco.png" alt="Logo UNACHI">
+
+            <div>
+                <h4>Universidad Autónoma de Chiriquí</h4>
+                <p>Hombre y cultura para el porvenir</p>
+            </div>
         </div>
 
         <div>
             <h4>Sistema de Bibliotecas e Información</h4>
             <p>Ciudad Universitaria, David, Chiriquí</p>
             <p>biblioteca@unachi.ac.pa</p>
+            <p> <i class="fa-solid fa-phone"></i> (507) 728-4900 (Ext. 2100)</p>
         </div>
 
         <div>
             <h4>Enlaces rápidos</h4>
-            <a href="#">Inicio</a><br>
-            <a href="#bases-datos">Bases de datos</a><br>
+            <a href="#">Inicio</a>
+            <a href="#bases-datos">Bases de datos</a>
             <a href="#preguntas">Preguntas frecuentes</a>
         </div>
 
@@ -756,7 +777,6 @@ footer a{
     <div class="copy">
         © 2025 Universidad Autónoma de Chiriquí
     </div>
-
 </footer>
 
 <script>
