@@ -236,7 +236,7 @@ section{
 
 .quick-grid{
     display:grid;
-    grid-template-columns:repeat(5,1fr);
+    grid-template-columns:repeat(6,1fr);
     gap:14px;
     margin-top:15px;
 }
@@ -253,6 +253,7 @@ section{
     display:flex;
     align-items:center;
     gap:14px;
+    transition:transform .25s ease;
 }
 
 .quick-card .icon{
@@ -407,6 +408,39 @@ details.faq p{
     cursor:pointer;
 }
 
+/* BOTON FLOTANTE DE CAPACITACION */
+
+.boton-capacitacion{
+    text-decoration:none;
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:900;
+    background:#0B5E20;
+    color:white;
+    border:none;
+    padding:15px 24px;
+    border-radius:50px;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:transform .25s ease;
+}
+
+.boton-capacitacion:hover{
+    transform:translateY(-3px);
+}
+
+.boton-capacitacion:focus-visible{
+    outline:3px solid #F5C518;
+    outline-offset:3px;
+}
+
 /* FOOTER */
 
 footer{
@@ -534,6 +568,20 @@ footer i{
     .footer-grid{
         grid-template-columns:1fr;
     }
+
+    .boton-capacitacion{
+        right:16px;
+        bottom:16px;
+        padding:13px 20px;
+        font-size:14px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        transition:none !important;
+    }
 }
 
 </style>
@@ -545,13 +593,12 @@ footer i{
 
     <div class="logo-area">
 
-        <img src="unachi.png">
+        <img src="unachi.png" alt="Logo de la Universidad Autónoma de Chiriquí">
 
-        <img src="sibiunachi.png">
+        <img src="sibiunachi.png" alt="Logo del SIBIUNACHI">
 
         <div class="system-name">
-            <h1>Sistema de Bibliotecas</h1>
-            <h1>e Información SIBIUNACHI</h1>
+            <h1>Sistema de Bibliotecas<br>e Información SIBIUNACHI</h1>
         </div>
 
     </div>
@@ -829,6 +876,27 @@ footer i{
     </div>
 </footer>
 
+
+<!-- ============================================================
+     AGENDAMIENTO DE CAPACITACIONES - MICROSOFT BOOKINGS
+
+     El boton abre la pagina de reservas en una pestana nueva.
+
+     Pagina de reservas configurada:
+     https://outlook.office.com/book/CapacitacionesSIBIUNACHI@unachi.ac.pa/
+
+     Si algun dia cambia la URL, se edita en una sola linea:
+     la constante URL_BOOKINGS dentro del script, mas abajo.
+     ============================================================ -->
+
+<a class="boton-capacitacion" id="botonCapacitacion"
+   href="https://outlook.office.com/book/CapacitacionesSIBIUNACHI@unachi.ac.pa/?ismsaljsauthenabled"
+   target="_blank" rel="noopener" onclick="return abrirReservas(event)">
+    <i class="fa-solid fa-calendar-check"></i>
+    ¿Necesitas capacitación?
+</a>
+
+
 <script>
 
 /* CARRUSEL HERO - cambia solo cada X segundos */
@@ -843,6 +911,54 @@ setInterval(function(){
     slideActual = (slideActual + 1) % slides.length;
     slides[slideActual].classList.add("activa");
 }, SEGUNDOS_CARRUSEL * 1000);
+
+
+/* ===== AGENDAMIENTO CON MICROSOFT BOOKINGS ===== */
+
+/* <-- AQUI va la URL de la pagina de reservas de Bookings */
+const URL_BOOKINGS = "https://outlook.office.com/book/CapacitacionesSIBIUNACHI@unachi.ac.pa/?ismsaljsauthenabled";
+
+/* tamano de la ventana de reservas */
+const ANCHO_VENTANA = 520;
+const ALTO_VENTANA  = 780;
+
+document.getElementById("botonCapacitacion").href = URL_BOOKINGS;
+
+function abrirReservas(event){
+
+    /* en pantallas pequenas conviene la pestana normal */
+    if(window.innerWidth < 700){
+        return true;
+    }
+
+    let ancho = Math.min(ANCHO_VENTANA, window.innerWidth - 40);
+    let alto  = Math.min(ALTO_VENTANA, window.innerHeight - 60);
+
+    let izquierda = window.screenX + (window.outerWidth - ancho) / 2;
+    let arriba    = window.screenY + (window.outerHeight - alto) / 2;
+
+    let ventana = window.open(
+        URL_BOOKINGS,
+        "reservasSibiunachi",
+        "width=" + ancho +
+        ",height=" + alto +
+        ",left=" + Math.round(izquierda) +
+        ",top=" + Math.round(arriba) +
+        ",resizable=yes,scrollbars=yes"
+    );
+
+    /* si el navegador bloquea la ventana emergente, se abre en pestana */
+    if(!ventana || ventana.closed){
+        return true;
+    }
+
+    ventana.focus();
+    event.preventDefault();
+    return false;
+}
+
+
+/* ===== BUSCADOR ===== */
 
 function buscarRecursos(event){
 
@@ -859,11 +975,13 @@ function buscarRecursos(event){
 
     let consulta = encodeURIComponent(texto);
 
+    let textoSeguro = texto.replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
     resultados.innerHTML = `
 
         <div class="resultados-contenedor">
 
-            <h3>Buscar: "${texto}"</h3>
+            <h3>Buscar: "${textoSeguro}"</h3>
 
             <div class="resultados-grid">
 
@@ -894,6 +1012,9 @@ document.getElementById("busqueda").addEventListener("input", function(){
 
 });
 
+
+/* ===== FORMULARIO DE CONTACTO ===== */
+
 function enviarConsulta(event){
 
     event.preventDefault();
@@ -917,72 +1038,6 @@ function enviarConsulta(event){
 }
 
 </script>
-</script>
 
-<!-- CAL.COM -->
-
-<script type="text/javascript">
-(function (C, A, L) {
-let p = function (a, ar) { a.q.push(ar); };
-let d = C.document;
-
-C.Cal = C.Cal || function () {
-let cal = C.Cal;
-let ar = arguments;
-
-if (!cal.loaded) {
-cal.ns = {};
-cal.q = cal.q || [];
-d.head.appendChild(d.createElement("script")).src = A;
-cal.loaded = true;
-}
-
-if (ar[0] === L) {
-
-const api = function () {
-p(api, arguments);
-};
-
-const namespace = ar[1];
-api.q = api.q || [];
-
-if(typeof namespace === "string"){
-cal.ns[namespace] = cal.ns[namespace] || api;
-p(cal.ns[namespace], ar);
-p(cal, ["initNamespace", namespace]);
-}
-else p(cal, ar);
-
-return;
-}
-
-p(cal, ar);
-};
-
-})(window, "https://app.cal.com/embed/embed.js", "init");
-
-Cal("init", "sibiunachi", {
-origin:"https://app.cal.com"
-});
-
-Cal.ns.sibiunachi("floatingButton", {
-calLink:"eibar-amaya-he1qm2/sibiunachi",
-config:{
-layout:"month_view",
-useSlotsViewOnSmallScreen:"true",
-theme:"auto"
-},
-buttonText:"¿Necesitas capacitación?",
-buttonColor:"#0B5E20"
-});
-
-Cal.ns.sibiunachi("ui", {
-hideEventTypeDetails:false,
-layout:"month_view"
-});
-</script>
-
-</body>
-</html>
 </body>
 </html>
